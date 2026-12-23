@@ -1,0 +1,145 @@
+{
+  "manifest_version": 3,
+  "name": "Fuck Google",
+  "version": "1.2.0",
+  "description": "Keep AI Overviews, hide AI Mode, follow-up boxes and Chrome prompts. Filter YouTube interruptions, Shorts and Playables.",
+  "icons": {
+    "16": "icons/sade-16.png",
+    "32": "icons/sade-32.png",
+    "48": "icons/sade-48.png",
+    "128": "icons/sade-128.png"
+  },
+  "action": {
+    "default_title": "Fuck Google",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/sade-16.png",
+      "32": "icons/sade-32.png",
+      "48": "icons/sade-48.png",
+      "128": "icons/sade-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/*",
+        "https://google.com/*",
+        "https://www.google.com.tr/*",
+        "https://google.com.tr/*",
+        "https://www.google.pl/*",
+        "https://google.pl/*",
+        "https://www.google.de/*",
+        "https://google.de/*",
+        "https://www.google.co.uk/*",
+        "https://google.co.uk/*",
+        "https://www.google.fr/*",
+        "https://google.fr/*",
+        "https://www.google.it/*",
+        "https://google.it/*",
+        "https://www.google.es/*",
+        "https://google.es/*",
+        "https://www.google.nl/*",
+        "https://google.nl/*",
+        "https://www.google.com.au/*",
+        "https://google.com.au/*",
+        "https://www.google.ca/*",
+        "https://google.ca/*",
+        "https://www.google.co.in/*",
+        "https://google.co.in/*",
+        "https://www.google.com.br/*",
+        "https://google.com.br/*",
+        "https://www.google.co.jp/*",
+        "https://google.co.jp/*",
+        "https://www.google.at/*",
+        "https://google.at/*",
+        "https://www.google.ch/*",
+        "https://google.ch/*"
+      ],
+      "css": [
+        "sade.css"
+      ],
+      "js": [
+        "preferences.js",
+        "engine.js",
+        "search.js",
+        "offer.js",
+        "promo.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://youtube.com/*",
+        "https://www.youtube-nocookie.com/*"
+      ],
+      "css": [
+        "sade.css"
+      ],
+      "js": [
+        "preferences.js",
+        "engine.js",
+        "youtube.js",
+        "feed.js",
+        "shorts.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://ogs.google.com/widget/callout*",
+        "https://ogs.google.com/u/*/widget/callout*",
+        "https://ogs.google.com.tr/widget/callout*",
+        "https://ogs.google.com.tr/u/*/widget/callout*",
+        "https://ogs.google.pl/widget/callout*",
+        "https://ogs.google.pl/u/*/widget/callout*",
+        "https://ogs.google.de/widget/callout*",
+        "https://ogs.google.de/u/*/widget/callout*",
+        "https://ogs.google.co.uk/widget/callout*",
+        "https://ogs.google.co.uk/u/*/widget/callout*"
+      ],
+      "css": [
+        "sade.css"
+      ],
+      "js": [
+        "engine.js",
+        "offer.js",
+        "callout.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://chromewebstore.google.com/*",
+        "https://chrome.google.com/webstore*"
+      ],
+      "css": [
+        "sade.css"
+      ],
+      "js": [
+        "preferences.js",
+        "engine.js",
+        "offer.js",
+        "store.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "permissions": [
+    "storage",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://youtube.com/*",
+    "https://m.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

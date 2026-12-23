@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light dark;
+  --bg:#fcfdfc; --ink:#142d2a; --muted:#516761; --line:#dfe7e4;
+  --accent:#086052; --chip:#dcf4e9; --track:#748581;
+  --soft:#f0f3f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#16201f; --ink:#f2f8f6; --muted:#b6c8c3; --line:#31423f;
+    --accent:#8de2c2; --chip:#183f35; --track:#657670;
+    --soft:#263431;
+  }
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0;width:338px;font:14px/1.48 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header,footer {display:flex;align-items:center;gap:10px;padding:15px 18px}
+header {border-bottom:1px solid var(--line)}
+h1 {font-size:17px;font-weight:650;margin:0;letter-spacing:-.4px}
+#state {margin-left:auto;font-size:12px;border-radius:20px;padding:4px 10px;font-weight:600;background:var(--soft);color:var(--muted)}
+#state.on {color:var(--accent);background:var(--chip)}
+main {padding:16px 19px 2px}
+h2 {margin:0 0 5px;font-size:15px}
+p {margin:0;color:var(--muted);font-size:13px}
+ul {padding:0;list-style:none;margin:11px 0 0}
+li {display:flex;align-items:center;gap:9px;padding:4px 0;font-size:13px;font-weight:500}
+li::before {content:"";border-radius:100%;width:7px;height:7px;background:var(--accent)}
+footer {gap:7px;border-top:1px solid var(--line);font-size:12px;padding:13px 18px;color:var(--muted)}
+footer svg {width:17px;height:17px;color:var(--accent);flex:none}
+.controls {margin-top:14px;border-top:1px solid var(--line)}
+.row {display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;padding:14px 0}
+.row+.row {border-top:1px solid var(--line)}
+.row strong {display:block;font-weight:600;font-size:14px;line-height:20px}
+.copy span {display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:17px}
+input[type="checkbox"] {
+  appearance:none;-webkit-appearance:none;flex:none;position:relative;margin:0;
+  width:40px;height:23px;border:0;border-radius:20px;background:var(--track);
+  cursor:pointer;transition:background .12s;
+}
+input[type="checkbox"]::before {
+  content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;
+  background:white;border-radius:50%;box-shadow:0 1px 3px #0002;transition:transform .12s;
+}
+input[type="checkbox"]:checked {background:var(--accent)}
+input[type="checkbox"]:checked::before {transform:translateX(17px);background:var(--bg)}
+input:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+input:disabled {opacity:.5;cursor:default}
+#error {color:#b24c33;padding:0 0 12px}
+@media (prefers-color-scheme: dark) {#error{color:#ffb5a2}}
+@media (prefers-reduced-motion: reduce) {input[type="checkbox"],input[type="checkbox"]::before {transition:none}}
+@media (forced-colors: active) {input[type="checkbox"] {appearance:auto}input[type="checkbox"]::before {display:none}}
