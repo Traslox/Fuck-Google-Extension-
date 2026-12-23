@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sade Arama</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icons/sade-48.png" width="34" height="34" alt="">
+    <h1>Sade Arama</h1>
+    <span id="state" role="status">Kontrol</span>
+  </header>
+  <main>
+    <h2 id="site">Bu sekme</h2>
+    <p id="detail">Sayfa erişimi kontrol ediliyor…</p>
+    <ul id="rules" hidden></ul>
+    <button id="pause" type="button" hidden>Bu sayfada duraklat</button>
+    <p id="resumeHint" class="fine" hidden>Sayfayı yenilediğinde filtreler yeniden çalışır.</p>
+  </main>
+  <footer>
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2 3.5 4.5V10q1 5 6.5 8 5.5-3 6.5-8V4.5Z"/><path d="m7 10 2 2 4-4"/></svg>
+    <span>AI Overview ve normal arama korunur.</span>
+  </footer>
+</body>
+</html>
